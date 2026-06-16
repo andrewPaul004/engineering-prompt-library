@@ -1,62 +1,69 @@
 # Engineering Prompt Library
 
-A curated collection of reusable prompts for software engineering workflows — designed to be copy-pasted, adapted, and improved over time.
+Reusable prompts and skills for coding, debugging, architecture, and incident work. Built for a .NET/React stack, run via Claude Code.
 
-## How This Works
+## Structure
 
-Each folder contains markdown files with prompts for a specific engineering domain. Prompts follow a consistent structure:
+- **`prompts/`** — single-pass templated prompts. Copy the body, fill the `<xml>` input slots, run.
+- **`.claude/skills/`** — multi-step skills with repo/tool access and persistent state. Invoke by intent or `/<skill-name>`.
 
-```
-## [Prompt Name]
+## How to use a prompt
 
-**Use when:** [trigger condition]
+Each file has: a role line, a body with `<xml>` input slots, a defined output format, and worked examples. Replace the slot contents with your inputs and send.
 
-**Prompt:**
-> [The prompt text — copy this into Claude, ChatGPT, Copilot, etc.]
+## Skills vs prompts
 
-**Tips:** [Optional: variable substitutions, follow-up prompts, known limitations]
-```
+An item is a **skill** when it needs a multi-step workflow, file/repo access, tool calls, or persistent output conventions. Everything else is a **prompt**. Two items qualified as skills; the other 23 are prompts.
 
-You can use these prompts as-is or treat them as templates — replace `[bracketed placeholders]` with your specific context.
+## Index
 
----
+### Coding — `prompts/coding/`
+| Prompt | Use |
+|--------|-----|
+| [Write a C# Method](prompts/coding/write-csharp-method.md) | Generate a method from a spec. |
+| [Refactor This Code](prompts/coding/refactor-code.md) | Behavior-preserving cleanup. |
+| [Generate Unit Tests](prompts/coding/generate-unit-tests.md) | Tests from supplied source. |
+| [Code Review Checklist](prompts/coding/code-review-checklist.md) | Prioritized review of a diff. |
+| [Convert Legacy Code](prompts/coding/convert-legacy-code.md) | Port between frameworks/versions. |
+| [Explain Unfamiliar Code](prompts/coding/explain-unfamiliar-code.md) | Level-matched explanation. |
+| [SQL Optimization](prompts/coding/sql-optimization.md) | Tune a query from plan + schema. |
+| [API Design Review](prompts/coding/api-design-review.md) | Critique an API contract. |
+| [Performance Audit](prompts/coding/performance-audit.md) | Evidence-based perf findings. |
 
-## Folder Structure
+### Debugging — `prompts/debugging/`
+| Prompt | Use |
+|--------|-----|
+| [Stack Trace Analyzer](prompts/debugging/stack-trace-analyzer.md) | Root-cause a stack trace. |
+| [Production Log Triage](prompts/debugging/production-log-triage.md) | Rank signals from noisy logs. |
+| [Intermittent Bug Root-Cause](prompts/debugging/intermittent-bug-root-cause.md) | Ranked hypotheses + tests. |
+| [Memory Leak Hypothesis](prompts/debugging/memory-leak-hypothesis.md) | Retention-root hypotheses. |
+| [Race Condition Detector](prompts/debugging/race-condition-detector.md) | Find races and bad interleavings. |
 
-| Folder | Purpose |
-|--------|---------|
-| [`/coding`](./coding/) | Code generation, refactoring, and implementation prompts |
-| [`/debugging`](./debugging/) | Error diagnosis, root-cause analysis, and fix verification |
-| [`/architecture`](./architecture/) | System design, trade-off analysis, and technical decision prompts |
-| [`/outage-performance`](./outage-performance/) | Incident response, postmortems, and performance investigation |
-| [`/meta`](./meta/) | Prompts about prompting — writing, improving, and evaluating prompts |
+### Architecture — `prompts/architecture/`
+| Prompt | Use |
+|--------|-----|
+| [System Design Reviewer](prompts/architecture/system-design-reviewer.md) | Risk review of a design. |
+| [Tech Selection Tradeoffs](prompts/architecture/tech-selection-tradeoffs.md) | Score and pick technology. |
+| [Diagram to Text](prompts/architecture/diagram-to-text.md) | Diagram → written spec. |
+| [Text to Diagram](prompts/architecture/text-to-diagram.md) | Description → Mermaid. |
+| [ADR Writer](prompts/architecture/adr-writer.md) | Write an Architecture Decision Record. |
 
----
+### Outage / Performance — `prompts/outage/`
+| Prompt | Use |
+|--------|-----|
+| [Timeline Builder](prompts/outage/timeline-builder.md) | Ordered incident timeline. |
+| [RCA Draft](prompts/outage/rca-draft.md) | Blameless root-cause analysis. |
+| [Customer Comms Drafter](prompts/outage/customer-comms-drafter.md) | Honest incident updates. |
+| [Performance Regression Detector](prompts/outage/performance-regression-detector.md) | Compare two measured states. |
 
-## Contributing
+### Skills — `.claude/skills/`
+| Skill | Use |
+|-------|-----|
+| [Security Review](.claude/skills/security-review/SKILL.md) | Multi-step audit of a diff/branch with verification. |
+| [Incident Commander](.claude/skills/incident-commander/SKILL.md) | Coordinate a live incident with persistent state. |
 
-1. Pick the right folder for your prompt.
-2. Add it to an existing `.md` file in that folder, or create a new file if the topic is distinct.
-3. Follow the prompt structure above — `Use when` and `Prompt` are required; `Tips` is optional.
-4. Keep prompts general enough to reuse, but specific enough to be useful.
+## Conventions
 
----
-
-## Design Principles
-
-- **Composable** — prompts can be chained together (e.g., architecture → coding → debugging).
-- **Contextual** — each prompt explains *when* to use it, not just *what* it does.
-- **Opinionated** — prompts encode real engineering judgment, not just generic instructions.
-- **Living** — prompts should be updated when better versions are discovered.
-
----
-
-## Quick Start
-
-Not sure where to start? Try these high-value prompts first:
-
-- `/debugging/root-cause-analysis.md` — systematic diagnosis for any error
-- `/coding/implement-from-spec.md` — turn a ticket or spec into working code
-- `/architecture/trade-off-table.md` — compare options before committing to a design
-- `/outage-performance/incident-response.md` — structured triage during an active incident
-- `/meta/improve-this-prompt.md` — make any prompt in this library better
+- Spartan tone in every file.
+- All variable inputs use `<xml>` tags.
+- Prompt files carry no preamble — role line, body, output format, examples only.
